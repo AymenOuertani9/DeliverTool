@@ -1,7 +1,5 @@
 # DeliverTool
 
-# PROJECT_NAME
-
 A live delivery dispatch platform: customers place orders, the system assigns the nearest available courier, and everyone follows the delivery in real time.
 
 > **Status:** work in progress. Phase 1 (order to assigned courier) is being built.
