@@ -1,0 +1,17 @@
+services:
+  deli-db:                          # name you choose for the service
+    image: postgis/postgis:18-3.7
+    environment:                    # settings the image reads at startup
+      POSTGRES_PASSWORD: ${DELI_DB_ADMIN_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432" # your computer : container
+    volumes:
+      - deli-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  deli-data:
