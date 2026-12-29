@@ -1,0 +1,19 @@
+#!/bin/bash
+set -eu
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" <<EOSQL
+CREATE USER order_user WITH PASSWORD '$ORDER_PASSWORD';
+CREATE DATABASE order_db OWNER order_user;
+REVOKE CONNECT ON DATABASE order_db FROM PUBLIC;
+EOSQL
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" <<EOSQL
+CREATE USER dispatch_user WITH PASSWORD '$DISPATCH_PASSWORD';
+CREATE DATABASE dispatch_db OWNER dispatch_user;
+REVOKE CONNECT ON DATABASE dispatch_db FROM PUBLIC;
+EOSQL
+
+
+
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname dispatch_db <<EOSQL
+CREATE EXTENSION postgis;
+EOSQL
