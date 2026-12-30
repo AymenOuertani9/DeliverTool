@@ -16,6 +16,6 @@ RUN useradd --system app
 USER app
 
 
-EXPOSE 8081
+EXPOSE 8082
 ENTRYPOINT ["java", "-jar", "application.jar"]
 
