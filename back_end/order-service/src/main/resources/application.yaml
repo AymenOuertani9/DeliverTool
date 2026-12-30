@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: order-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db
+    username: order_user
+    password: ${ORDER_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+server:
+  port: 8081
+management:
+  endpoint:
+    health:
+      show-details: always
+
+
