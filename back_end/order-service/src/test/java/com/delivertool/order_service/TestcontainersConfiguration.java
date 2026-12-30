@@ -11,8 +11,8 @@ class TestcontainersConfiguration {
 
 	@Bean
 	@ServiceConnection
-	PostgreSQLContainer mysqlContainer() {
-		return new PostgreSQLContainer(DockerImageName.parse("postgres"));
+	PostgreSQLContainer postgresContainer() {
+		return new PostgreSQLContainer(DockerImageName.parse("postgres:18.7"));
 	}
 
 }
